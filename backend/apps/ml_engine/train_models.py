@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 
-from django.conf import settings
 import joblib
+from django.conf import settings
 from sklearn.cluster import KMeans
 from sklearn.ensemble import GradientBoostingRegressor, IsolationForest, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression

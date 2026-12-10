@@ -1,6 +1,6 @@
 """Card issuance, controls, simulated charges, and credit card repayments."""
-from decimal import Decimal
 import secrets
+from decimal import Decimal
 
 from django.contrib.auth.hashers import check_password, make_password
 from django.db import transaction

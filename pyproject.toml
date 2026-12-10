@@ -24,6 +24,7 @@ exclude = [
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S"]
 ignore = [
+    "E501",  # line length enforced by Black; allow long descriptive messages/strings
     "S101",  # assert allowed in tests and invariants
     "S104",  # binding to 0.0.0.0 in container configs
     "S105",  # false positives on token type constants

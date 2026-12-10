@@ -1,6 +1,6 @@
 """Base Django settings for FinTechX Enterprise Banking System."""
-from datetime import timedelta
 import os
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
