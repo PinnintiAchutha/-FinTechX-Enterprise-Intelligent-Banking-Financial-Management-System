@@ -1,7 +1,10 @@
 """BankAccount, FixedDepositDetail, RecurringDepositDetail, and AccountStatement models."""
+from decimal import Decimal
+
 from django.db import models
 
 from apps.common.models import UUIDTimeStampedModel
+from apps.common.money import to_decimal
 from apps.customers.models import Customer
 from apps.organization.models import Branch
 
@@ -32,10 +35,10 @@ class BankAccount(UUIDTimeStampedModel):
     )
     nickname = models.CharField(max_length=80, blank=True, default="")
     currency = models.CharField(max_length=8, default="USD")
-    balance = models.DecimalField(max_digits=16, decimal_places=2, default="0.00")
-    overdraft_limit = models.DecimalField(max_digits=14, decimal_places=2, default="0.00")
-    interest_rate = models.DecimalField(max_digits=5, decimal_places=2, default="3.50")
-    daily_transfer_limit = models.DecimalField(max_digits=14, decimal_places=2, default="25000.00")
+    balance = models.DecimalField(max_digits=16, decimal_places=2, default=Decimal("0.00"))
+    overdraft_limit = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
+    interest_rate = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("3.50"))
+    daily_transfer_limit = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("25000.00"))
     status = models.CharField(
         max_length=16, choices=AccountStatus.choices, default=AccountStatus.ACTIVE, db_index=True
     )
@@ -49,7 +52,7 @@ class BankAccount(UUIDTimeStampedModel):
 
     @property
     def available_balance(self):
-        return self.balance + self.overdraft_limit
+        return to_decimal(self.balance) + to_decimal(self.overdraft_limit)
 
     def __str__(self) -> str:
         return f"{self.account_number} ({self.account_type})"
