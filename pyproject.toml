@@ -1,0 +1,49 @@
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.git
+  | \.venv
+  | migrations
+  | node_modules
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [
+    ".git",
+    ".venv",
+    "**/migrations/**",
+    "frontend",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+    "S101",  # assert allowed in tests and invariants
+    "S104",  # binding to 0.0.0.0 in container configs
+    "S105",  # false positives on token type constants
+    "S106",  # false positives in tests
+    "S311",  # standard random used only for non-crypto simulation datasets
+    "B904",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**/*.py" = ["S101", "S105", "S106", "E501"]
+
+[tool.coverage.run]
+source = ["backend/apps", "backend/config"]
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "backend/config/wsgi.py",
+    "backend/config/asgi.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
