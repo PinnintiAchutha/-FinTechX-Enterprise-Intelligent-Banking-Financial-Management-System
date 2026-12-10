@@ -1,0 +1,7 @@
+{
+  "fraud_classifier_accuracy": 0.926,
+  "credit_score_r2": 0.8914,
+  "credit_risk_accuracy": 0.9175,
+  "loan_eligibility_accuracy": 1.0,
+  "segmentation_silhouette": 0.1619
+}
