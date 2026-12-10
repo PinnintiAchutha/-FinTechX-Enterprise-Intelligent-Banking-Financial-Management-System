@@ -1,0 +1,1 @@
+"""FinTechX settings package."""
