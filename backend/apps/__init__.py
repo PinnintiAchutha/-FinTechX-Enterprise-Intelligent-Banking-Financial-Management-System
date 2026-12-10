@@ -1,0 +1,1 @@
+"""FinTechX domain applications package."""
