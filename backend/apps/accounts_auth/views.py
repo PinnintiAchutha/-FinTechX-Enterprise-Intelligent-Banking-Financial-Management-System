@@ -89,8 +89,15 @@ class LogoutView(APIView):
             try:
                 token = RefreshToken(refresh_token)
                 token.blacklist()
-            except Exception:
-                pass
+            except Exception as exc:
+                AuditService.log(
+                    actor=request.user,
+                    action="TOKEN_BLACKLIST_SKIPPED",
+                    resource_type="User",
+                    resource_id=str(request.user.id),
+                    metadata={"reason": str(exc)},
+                    status="WARNING",
+                )
         AuditService.log(
             actor=request.user,
             action="USER_LOGOUT",
