@@ -20,6 +20,7 @@ class BudgetSerializer(serializers.ModelSerializer):
 
 class ExpenseSerializer(serializers.ModelSerializer):
     account_number = serializers.CharField(source="account.account_number", read_only=True)
+    expense_date = serializers.DateField(required=False)
 
     class Meta:
         model = Expense
