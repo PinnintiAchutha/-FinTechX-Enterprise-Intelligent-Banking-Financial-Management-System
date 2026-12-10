@@ -27,8 +27,12 @@ class AuditLog(UUIDTimeStampedModel):
     class Meta:
         ordering = ["-created_at"]
         indexes = [
+            models.Index(fields=["user", "is_read", "created_at"]),
+        ]
+        indexes = [
             models.Index(fields=["action", "created_at"]),
             models.Index(fields=["resource_type", "resource_id"]),
+            models.Index(fields=["actor", "created_at"]),
         ]
 
     def __str__(self) -> str:
@@ -76,6 +80,9 @@ class Notification(UUIDTimeStampedModel):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "is_read", "created_at"]),
+        ]
 
 
 class TicketStatus(models.TextChoices):
