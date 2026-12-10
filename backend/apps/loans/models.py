@@ -129,3 +129,6 @@ class EMISchedule(UUIDTimeStampedModel):
     class Meta:
         ordering = ["installment_number"]
         unique_together = ("loan", "installment_number")
+        indexes = [
+            models.Index(fields=["status", "due_date"]),
+        ]
