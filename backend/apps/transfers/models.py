@@ -79,6 +79,7 @@ class Transaction(UUIDTimeStampedModel):
         indexes = [
             models.Index(fields=["account", "created_at"]),
             models.Index(fields=["transaction_type", "status"]),
+            models.Index(fields=["account", "transaction_type", "created_at"]),
         ]
 
     def __str__(self) -> str:
