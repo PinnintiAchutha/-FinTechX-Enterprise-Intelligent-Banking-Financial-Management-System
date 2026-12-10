@@ -50,6 +50,9 @@ class FraudAlert(UUIDTimeStampedModel):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["customer", "status"]),
+        ]
 
 
 class CreditScoreRecord(UUIDTimeStampedModel):
