@@ -1,6 +1,6 @@
 """Authentication, JWT issuance, lockout protection, and simulated MFA services."""
-from datetime import timedelta
 import secrets
+from datetime import timedelta
 
 from django.contrib.auth import authenticate
 from django.db import transaction

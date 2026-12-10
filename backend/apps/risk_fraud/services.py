@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from apps.banking.models import BankAccount
 from apps.common.exceptions import ValidationDomainError
-from apps.common.money import ZERO, to_decimal
+from apps.common.money import to_decimal
 from apps.common.utils import generate_reference
 from apps.customers.models import Customer, KYCStatus, RiskTier
 from apps.ml_engine.services import (

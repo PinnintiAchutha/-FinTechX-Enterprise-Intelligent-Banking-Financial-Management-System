@@ -1,5 +1,5 @@
 """Precision monetary helpers using Decimal with banker's rounding."""
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 TWO_PLACES = Decimal("0.01")
 ZERO = Decimal("0.00")

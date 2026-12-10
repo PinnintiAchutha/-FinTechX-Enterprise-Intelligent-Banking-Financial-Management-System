@@ -1,11 +1,11 @@
 """Local ML inference services auto-loading or training Joblib artifacts."""
-from functools import lru_cache
 import json
+from functools import lru_cache
 from pathlib import Path
 
-from django.conf import settings
 import joblib
 import pandas as pd
+from django.conf import settings
 
 from .train_models import SEGMENT_LABELS, train_and_save_all_models
 
